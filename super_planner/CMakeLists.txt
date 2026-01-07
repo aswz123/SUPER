@@ -32,10 +32,10 @@ find_package(catkin REQUIRED COMPONENTS
         visualization_msgs
         message_filters
         rog_map
-        yaml-cpp
         tf
 )
-find_package(yaml-cpp REQUIRED)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(YAML_CPP REQUIRED yaml-cpp)
 find_package(Boost REQUIRED COMPONENTS system filesystem regex iostreams)
 find_package(Eigen3 REQUIRED)
 find_package(PCL REQUIRED)
@@ -53,6 +53,7 @@ include_directories(
         ${catkin_INCLUDE_DIRS}
         ${Eigen3_INCLUDE_DIRS}
         ${PCL_INCLUDE_DIRS}
+        ${YAML_CPP_INCLUDE_DIRS}
 )
 
 
@@ -61,7 +62,7 @@ set(THIRD_PARTY
         ${PCL_LIBRARIES}
         ${Boost_LIBRARIES}
         #        super_planner
-        yaml-cpp
+        ${YAML_CPP_LIBRARIES}
         -ldw
 )
 

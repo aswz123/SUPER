@@ -34,10 +34,21 @@ find_package(OpenGL REQUIRED)
 find_package(glfw3 REQUIRED)
 find_package(PCL REQUIRED)
 find_package(OpenMP REQUIRED)
-find_package(yaml-cpp REQUIRED)
+
+# Find yaml-cpp using pkg-config
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(YAML_CPP REQUIRED yaml-cpp)
+
+find_package(catkin REQUIRED COMPONENTS
+  roscpp
+  rospy
+  std_msgs
+)
 
 include_directories(
         include
+        ${catkin_INCLUDE_DIRS}
+        ${YAML_CPP_INCLUDE_DIRS}
         ${Eigen_INCLUDE_DIRS}
         ${OpenCV_INCLUDE_DIRS}
         ${Pangolin_INCLUDE_DIRS}
@@ -50,7 +61,7 @@ include_directories(
 catkin_package(
         INCLUDE_DIRS include
         LIBRARIES ${PROJECT_NAME}
-        CATKIN_DEPENDS roscpp
+        CATKIN_DEPENDS roscpp rospy std_msgs
         DEPENDS OpenCV
 )
 
@@ -70,11 +81,11 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
         ${GLEW_LIBRARIES}
         ${glfw3_LIBRARIES}
         ${PCL_LIBRARIES}
+        ${YAML_CPP_LIBRARIES}
         OpenMP::OpenMP_CXX
         GLAD
         glfw
         dl
-        yaml-cpp
 )
 
 
